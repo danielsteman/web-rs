@@ -47,16 +47,24 @@ pub async fn resume() -> impl IntoResponse {
     let resume_data = json!({
         "experience": [
             {
-                "employer": "Bridgefund",
-                "title": "Soft Engineer - Data Platform",
+                "employer": "Billy Grace",
+                "title": "Senior Software Engineer",
                 "period": {
-                    "from": "October 2023",
+                    "from": "June 2025",
                     "to": "Present"
                 }
             },
             {
+                "employer": "Bridgefund",
+                "title": "Software Engineer",
+                "period": {
+                    "from": "October 2023",
+                    "to": "May 2025"
+                }
+            },
+            {
                 "employer": "a.s.r.",
-                "title": "Software engineer",
+                "title": "Software Engineer",
                 "period": {
                     "from": "January 2021",
                     "to": "September 2023"
@@ -96,10 +104,21 @@ pub async fn resume() -> impl IntoResponse {
             },
             {
                 "school": {
+                    "name": "Vrije Universiteit Amsterdam",
+                    "url": "https://vu.nl/en"
+                },
+                "title": "Pre-Master Finance",
+                "period": {
+                    "from": "2018",
+                    "to": "2019"
+                }
+            },
+            {
+                "school": {
                     "name": "The Hague University of Applied Sciences",
                     "url": "https://www.dehaagsehogeschool.nl/opleidingen/hbo-bachelor/international-business-4-jaar"
                 },
-                "title": "BSc International Business",
+                "title": "BSc Business Administration",
                 "period": {
                     "from": "September 2013",
                     "to": "August 2017"
