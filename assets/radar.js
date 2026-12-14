@@ -13,10 +13,10 @@ async function drawRadar() {
     },
     // title: "Personal Tech Radar",
     quadrants: [
-      { name: "Web Development" },
-      { name: "Database and Data Storage" },
-      { name: "Machine Learning and Data Science" },
-      { name: "DevOps and Cloud Services" },
+      { name: "Languages and Web" },
+      { name: "Databases and Messaging" },
+      { name: "Data, ML and AI" },
+      { name: "Platform and Cloud" },
     ],
     rings: [
       { name: "Adopt", color: "#a855f7" },
