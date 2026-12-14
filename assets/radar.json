@@ -1,5 +1,5 @@
 {
-  "date": "2024-01-25",
+  "date": "2026-12-14",
   "entries": [
     {
       "label": "Python",
@@ -51,12 +51,6 @@
     },
     {
       "label": "statsmodels",
-      "quadrant": 2,
-      "ring": 0,
-      "moved": 0
-    },
-    {
-      "label": "Docker",
       "quadrant": 2,
       "ring": 0,
       "moved": 0
@@ -117,7 +111,7 @@
     },
     {
       "label": "ArgoCD",
-      "quadrant": 2,
+      "quadrant": 3,
       "ring": 2,
       "moved": 0
     },
@@ -148,20 +142,20 @@
     {
       "label": "Axum",
       "quadrant": 0,
-      "ring": 1,
-      "moved": 0
+      "ring": 0,
+      "moved": 1
     },
     {
       "label": "Rust",
       "quadrant": 0,
-      "ring": 1,
-      "moved": 0
+      "ring": 0,
+      "moved": 1
     },
     {
       "label": "Go",
       "quadrant": 0,
-      "ring": 1,
-      "moved": 0
+      "ring": 0,
+      "moved": 1
     },
     {
       "label": "Chi",
@@ -184,8 +178,8 @@
     {
       "label": "Django",
       "quadrant": 0,
-      "ring": 1,
-      "moved": 0
+      "ring": 0,
+      "moved": 1
     },
     {
       "label": "Kotlin",
@@ -226,8 +220,8 @@
     {
       "label": "HTMX",
       "quadrant": 0,
-      "ring": 1,
-      "moved": 0
+      "ring": 0,
+      "moved": 1
     },
     {
       "label": "TailwindCSS",
@@ -297,9 +291,9 @@
     },
     {
       "label": "CockroachDB",
-      "quadrant": 3,
-      "ring": 2,
-      "moved": 0
+      "quadrant": 1,
+      "ring": 1,
+      "moved": 1
     },
     {
       "label": "Firebase Functions",
@@ -309,6 +303,78 @@
     },
     {
       "label": "Airflow",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Model Context Protocol",
+      "quadrant": 2,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "FastMCP",
+      "quadrant": 2,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Databricks",
+      "quadrant": 2,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Dask",
+      "quadrant": 2,
+      "ring": 1,
+      "moved": 0
+    },
+    {
+      "label": "Celery",
+      "quadrant": 1,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "RabbitMQ",
+      "quadrant": 1,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Terraform / OpenTofu",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Helm",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Flux",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "Nix",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "OVHcloud",
+      "quadrant": 3,
+      "ring": 0,
+      "moved": 0
+    },
+    {
+      "label": "GitLab CI",
       "quadrant": 3,
       "ring": 0,
       "moved": 0
