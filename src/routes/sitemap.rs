@@ -3,7 +3,7 @@ use sqlx::PgPool;
 
 use crate::crud::blog::Blog;
 
-const BASE_URL: &str = "https://www.danielsteman.com";
+const BASE_URL: &str = "https://danielsteman.com";
 const STATIC_PATHS: [&str; 4] = ["/", "/blogs", "/about", "/radar"];
 
 pub async fn sitemap_xml(State(pool): State<PgPool>) -> impl IntoResponse {

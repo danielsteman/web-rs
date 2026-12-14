@@ -4,13 +4,13 @@
   <div class="flex gap-3 flex-wrap justify-center">
     <a
       href="#"
-      onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('{{ title }}') + '&url=' + encodeURIComponent('https://www.danielsteman.com/blog/{{ id }}'), '_blank'); return false;"
+      onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('{{ title }}') + '&url=' + encodeURIComponent('https://danielsteman.com/blog/{{ id }}'), '_blank'); return false;"
       class="px-4 py-2 bg-gray-900 text-gray-100 rounded hover:bg-gray-800 transition-colors font-mono text-sm"
     >
       Twitter
     </a>
     <a
-      href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.danielsteman.com/blog/{{ id }}"
+      href="https://www.linkedin.com/sharing/share-offsite/?url=https://danielsteman.com/blog/{{ id }}"
       target="_blank"
       rel="noopener noreferrer"
       class="px-4 py-2 bg-gray-900 text-gray-100 rounded hover:bg-gray-800 transition-colors font-mono text-sm"
@@ -19,14 +19,14 @@
     </a>
     <a
       href="#"
-      onclick="window.open('https://news.ycombinator.com/submitlink?u=' + encodeURIComponent('https://www.danielsteman.com/blog/{{ id }}') + '&t=' + encodeURIComponent('{{ title }}'), '_blank'); return false;"
+      onclick="window.open('https://news.ycombinator.com/submitlink?u=' + encodeURIComponent('https://danielsteman.com/blog/{{ id }}') + '&t=' + encodeURIComponent('{{ title }}'), '_blank'); return false;"
       class="px-4 py-2 bg-gray-900 text-gray-100 rounded hover:bg-gray-800 transition-colors font-mono text-sm"
     >
       Hacker News
     </a>
     <button
       type="button"
-      onclick="copyLinkToClipboard('https://www.danielsteman.com/blog/{{ id }}');"
+      onclick="copyLinkToClipboard('https://danielsteman.com/blog/{{ id }}');"
       class="px-4 py-2 bg-gray-900 text-gray-100 rounded hover:bg-gray-800 transition-colors font-mono text-sm"
     >
       Copy Link
