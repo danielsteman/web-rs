@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-askama = { version = "0.12.1", features = ["markdown"] }
+askama = { version = "0.12.1", features = ["markdown", "serde-json"] }
 axum = "0.7.1"
 chrono = "0.4.31"
 dotenv = "0.15.0"

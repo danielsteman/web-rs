@@ -3,6 +3,7 @@ use time::Month;
 
 use axum::{
     extract::{Path, State},
+    http::StatusCode,
     response::IntoResponse,
 };
 
@@ -58,13 +59,14 @@ pub async fn blog(State(pool): State<PgPool>, Path(id): Path<i32>) -> impl IntoR
                 tags_keywords,
                 has_tags: !blog.tags.is_empty(),
             })
+            .into_response()
         }
         Err(_) => {
             let error_date = Date::from_calendar_date(1995, Month::April, 13).unwrap();
             let date_format = format_description!("[year]-[month]-[day]");
             let date_iso = error_date.format(&date_format).unwrap_or_default();
 
-            HtmlTemplate(BlogTemplate {
+            let page = HtmlTemplate(BlogTemplate {
                 id: 0,
                 title: "Not Found".to_string(),
                 summary: "Blog post not found".to_string(),
@@ -74,7 +76,39 @@ pub async fn blog(State(pool): State<PgPool>, Path(id): Path<i32>) -> impl IntoR
                 keywords: "Daniel Steman, software engineering, tech blog".to_string(),
                 tags_keywords: String::new(),
                 has_tags: false,
-            })
+            });
+            (StatusCode::NOT_FOUND, page).into_response()
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn json_ld_survives_quotes_and_script_tags() {
+        let title = r#"It's a "test" </script>"#;
+        let html = BlogTemplate {
+            id: 1,
+            title: title.to_string(),
+            summary: "Summary & more".to_string(),
+            body: String::new(),
+            date: Date::from_calendar_date(2026, Month::January, 1).unwrap(),
+            date_iso: "2026-01-01".to_string(),
+            keywords: String::new(),
+            tags_keywords: "mcp, rust".to_string(),
+            has_tags: true,
+        }
+        .render()
+        .unwrap();
+
+        let start = html.find(r#"<script type="application/ld+json">"#).unwrap();
+        let rest = &html[start..];
+        let json = &rest[rest.find('>').unwrap() + 1..rest.find("</script>").unwrap()];
+        let data: serde_json::Value = serde_json::from_str(json).unwrap();
+        assert_eq!(data["headline"], title);
+        assert_eq!(data["description"], "Summary & more");
+        assert_eq!(data["keywords"], "mcp, rust");
     }
 }

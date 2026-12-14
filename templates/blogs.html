@@ -1,4 +1,22 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %} {% block head %}
+<title>Blog – Daniel Steman</title>
+<meta
+  name="description"
+  content="Articles by Daniel Steman on MCP and AI agents, platform engineering, Kubernetes, supply-chain security, Nix, Rust and data platforms."
+/>
+<link
+  rel="canonical"
+  href="https://danielsteman.com/blogs{% if page > 1 %}?page={{ page }}{% endif %}"
+/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Daniel Steman" />
+<meta property="og:url" content="https://danielsteman.com/blogs" />
+<meta property="og:title" content="Blog – Daniel Steman" />
+<meta
+  property="og:description"
+  content="Articles on MCP and AI agents, platform engineering, Kubernetes, supply-chain security, Nix, Rust and data platforms."
+/>
+{% endblock %} {% block content %}
 <head>
   <style>
     /* Custom styles that can't be easily replicated with Tailwind */

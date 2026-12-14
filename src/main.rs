@@ -57,6 +57,7 @@ async fn main() -> Result<(), Error> {
         .route("/sitemap.xml", get(routes::sitemap::sitemap_xml))
         .route("/blogs", get(routes::blogs::blogs))
         .route("/blog/:id", get(routes::blog::blog))
+        .route("/about", get(routes::resume::resume))
         .route("/resume", get(routes::resume::resume))
         .route("/radar", get(routes::radar::radar))
         .route("/search", post(routes::search::search))

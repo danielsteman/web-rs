@@ -1,4 +1,49 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %} {% block head %}
+<title>About – Daniel Steman, Software Engineer</title>
+<meta
+  name="description"
+  content="Daniel Steman is a software engineer in Amsterdam working on platform infrastructure and AI agent tooling: Kubernetes, Terraform, Go, Python and MCP."
+/>
+<link rel="canonical" href="https://danielsteman.com/about" />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Daniel Steman" />
+<meta property="og:url" content="https://danielsteman.com/about" />
+<meta property="og:title" content="Daniel Steman – Software Engineer" />
+<meta
+  property="og:description"
+  content="Software engineer in Amsterdam working on platform infrastructure and AI agent tooling."
+/>
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://danielsteman.com/about",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Daniel Steman",
+      "url": "https://danielsteman.com",
+      "jobTitle": "Software Engineer",
+      "homeLocation": { "@type": "Place", "name": "Amsterdam, Netherlands" },
+      "knowsAbout": [
+        "Platform engineering",
+        "Kubernetes",
+        "Terraform",
+        "Model Context Protocol",
+        "AI agents",
+        "Python",
+        "Go",
+        "Rust"
+      ],
+      "sameAs": [
+        "https://github.com/danielsteman",
+        "https://www.linkedin.com/in/danielsteman/",
+        "https://stackoverflow.com/users/11383969/dsteman"
+      ]
+    }
+  }
+</script>
+{% endblock %} {% block content %}
 <body class="bg-gray-100">
   <div class="h-full max-w-screen-md mx-auto px-4">
     <div class="grid grid-cols-4 gap-y-2 gap-x-4 sm:gap-y-4 sm:gap-x-8">
@@ -6,18 +51,45 @@
         <a href="/blogs" class="cursor-pointer hover:bg-purple-500">👈</a>
       </div>
       <header class="col-span-4 font-mono text-xl text-gray-900 font-black">
-        Manifest
+        <h1>About</h1>
       </header>
-      <div class="col-span-4 mb-8">
-        I'm a self-taught software developer who found his passion relatively
-        late in university. In my last academic year I have taken several
-        computer science courses that taught me the fundamentals. Since then, I
-        have built upon this fundament. I'm doing that through reading fora,
-        blogs and books, being active in communities (Reddit, Stack Overflow or
-        physically at work) and building many, many side projects. Although I'm
-        constantly testing out new technology, I live by the philosophy "learn
-        concepts rather than tools".
+      <div class="col-span-4">
+        I'm a software engineer in Amsterdam working on platform
+        infrastructure and AI agent tooling. I like owning systems end to end:
+        the Kubernetes clusters and Terraform underneath, the APIs and
+        products on top, and the CI/CD and supply-chain security in between.
       </div>
+      <div class="col-span-4 mb-8">
+        I studied business and finance before I found software, and moved into
+        engineering through computer science courses and a lot of side
+        projects. I still go by "learn concepts rather than tools".
+      </div>
+      <header class="col-span-4 font-mono text-xl text-gray-900 font-black">
+        Selected work
+      </header>
+      <ul class="col-span-4 mb-8 list-disc pl-5 space-y-2">
+        <li>
+          <a href="https://foro.sh" class="underline hover:bg-purple-500">foro</a>:
+          a multi-tenant cloud for hosting MCP servers, built end to end.
+          Kubernetes, OpenTofu, Flux deploys from signed releases, PII masking
+          in the gateway, CVE scanning that blocks deploys, and SSO through
+          OIDC.
+        </li>
+        <li>
+          <a href="https://github.com/foro-sh/pii-mcp" class="underline hover:bg-purple-500">pii-mcp</a>:
+          FastMCP middleware with a Rust core that redacts PII (IBANs, BSNs,
+          national IDs) from MCP tool results before they reach the LLM.
+        </li>
+        <li>
+          <a href="https://github.com/danielsteman/bundlelint" class="underline hover:bg-purple-500">bundlelint</a>:
+          a linter for Databricks asset bundles.
+        </li>
+        <li>
+          <a href="/blogs" class="underline hover:bg-purple-500">Writing</a>:
+          articles on MCP, supply-chain security, Kubernetes, Nix and data
+          platforms.
+        </li>
+      </ul>
       <header
         class="col-span-4 font-mono text-xl text-gray-900 font-black sm:col-span-2 mb-2 sm:mb-0"
       >

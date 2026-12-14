@@ -6,34 +6,46 @@
   <meta name="description" content="{{ summary }}" />
   <meta name="keywords" content="{{ keywords }}" />
   <meta name="author" content="Daniel Steman" />
-  <link rel="canonical" href="https://www.danielsteman.com/blog/{{ id }}" />
+  <link rel="canonical" href="https://danielsteman.com/blog/{{ id }}" />
+
+  <!-- Open Graph / Twitter (link previews on LinkedIn, Slack, X) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Daniel Steman" />
+  <meta property="og:url" content="https://danielsteman.com/blog/{{ id }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ summary }}" />
+  <meta property="article:published_time" content="{{ date_iso }}" />
+  <meta property="article:author" content="Daniel Steman" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ title }}" />
+  <meta name="twitter:description" content="{{ summary }}" />
 
   <!-- Structured Data - Article -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "{{ title }}",
-    "description": "{{ summary }}",
-    "url": "https://www.danielsteman.com/blog/{{ id }}",
+    "headline": {{ title|json|safe }},
+    "description": {{ summary|json|safe }},
+    "url": "https://danielsteman.com/blog/{{ id }}",
     "datePublished": "{{ date_iso }}",
     "dateModified": "{{ date_iso }}",
     "author": {
       "@type": "Person",
       "name": "Daniel Steman",
-      "url": "https://www.danielsteman.com"
+      "url": "https://danielsteman.com"
     },
     "publisher": {
       "@type": "Person",
       "name": "Daniel Steman",
-      "url": "https://www.danielsteman.com"
+      "url": "https://danielsteman.com"
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://www.danielsteman.com/blog/{{ id }}"
+      "@id": "https://danielsteman.com/blog/{{ id }}"
     }
     {% if has_tags %},
-    "keywords": "{{ tags_keywords }}"{% endif %}
+    "keywords": {{ tags_keywords|json|safe }}{% endif %}
   }
   </script>
 {% endblock %}
