@@ -39,6 +39,12 @@ impl Blog {
         Ok(count)
     }
 
+    pub async fn get_sitemap_entries(pool: &Pool<Postgres>) -> Result<Vec<(i32, Date)>, Error> {
+        sqlx::query_as("SELECT id, date FROM blog ORDER BY id")
+            .fetch_all(pool)
+            .await
+    }
+
     pub async fn search_blogs(pool: &Pool<Postgres>, search: &str) -> Result<Vec<Blog>, Error> {
         let mut blogs: Vec<Blog> =
             sqlx::query_as::<_, Blog>("SELECT * FROM blog WHERE title ILIKE $1")
